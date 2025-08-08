@@ -1,0 +1,81 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: k8s-dashboard
+  namespace: orn-platform
+  labels:
+    oriane.xyz/environment: "staging"
+    oriane.xyz/department: "platform"
+    oriane.xyz/app-scope: "orchestration"
+  annotations:
+    oriane.xyz/maintainer: "orn-platform-team"
+    oriane.xyz/declaration: "https://todo.git"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      oriane.xyz/pod: "k8s-dashboard"
+  template:
+    metadata:
+      labels:
+        oriane.xyz/environment: "staging"
+        oriane.xyz/department: "platform"
+        oriane.xyz/app-scope: "orchestration"
+        oriane.xyz/pod: "k8s-dashboard"
+      annotations:
+        oriane.xyz/maintainer: "orn-platform-team"
+        oriane.xyz/declaration: "https://todo.git"
+    spec:
+      serviceAccountName: k8s-dashboard
+      containers:
+        - name: k8s-dashboard
+          image: kubernetesui/dashboard:v2.7.0
+          ports:
+            - name: web
+              containerPort: 9090
+              protocol: TCP
+          args:
+            - --namespace=orn-platform
+            - --metrics-provider=external
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: k8s-dashboard-metrics-scraper
+  namespace: orn-platform
+  labels:
+    oriane.xyz/environment: "staging"
+    oriane.xyz/department: "platform"
+    oriane.xyz/app-scope: "orchestration"
+  annotations:
+    oriane.xyz/maintainer: "orn-platform-team"
+    oriane.xyz/declaration: "https://todo.git"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      oriane.xyz/pod: "k8s-dashboard-metrics-scraper"
+  template:
+    metadata:
+      labels:
+        oriane.xyz/environment: "staging"
+        oriane.xyz/department: "platform"
+        oriane.xyz/app-scope: "orchestration"
+        oriane.xyz/pod: "k8s-dashboard-metrics-scraper"
+      annotations:
+        oriane.xyz/maintainer: "orn-platform-team"
+        oriane.xyz/declaration: "https://todo.git"
+    spec:
+      serviceAccountName: k8s-dashboard
+      containers:
+        - name: k8s-dashboard-metrics-scraper
+          image: kubernetesui/metrics-scraper:v1.0.9
+          ports:
+            - containerPort: 8000
+              protocol: TCP
+          volumeMounts:
+            - mountPath: /tmp
+              name: tmp-dir
+      volumes:
+        - emptyDir: {}
+          name: tmp-dir

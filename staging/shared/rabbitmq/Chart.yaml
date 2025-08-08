@@ -1,0 +1,10 @@
+apiVersion: v2
+name: orn-platform-application-shared-rabbitmq
+description: RabbitMQ application
+type: application
+version: 0.1.0
+dependencies:
+  - name: rabbitmq
+    version: 16.0.12
+    repository: https://charts.bitnami.com/bitnami
+

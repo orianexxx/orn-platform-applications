@@ -1,0 +1,33 @@
+replicaCount: 1
+
+image:
+  repository: traefik
+  tag: v3.5.0
+  pullPolicy: IfNotPresent
+
+service:
+  enabled: true
+  type: ClusterIP
+  port: 8080
+  targetPort: 8080
+
+ingressRoute:
+  enabled: true
+  host: traefik.oriane.xyz
+  entryPoint: websecure
+
+resources:
+  limits:
+    cpu: 100m
+    memory: 100Mi
+  requests:
+    cpu: 50m
+    memory: 50Mi
+
+nodeSelector: {}
+
+tolerations: []
+
+labels: {}
+
+affinity: {}

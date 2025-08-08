@@ -1,0 +1,33 @@
+replicaCount: 1
+
+image:
+  repository: kubernetesui/dashboard
+  tag: v2.7.0
+  pullPolicy: IfNotPresent
+
+service:
+  enabled: true
+  type: ClusterIP
+  port: 80
+  targetPort: 8443
+
+ingressRoute:
+  enabled: true
+  host: k8s-dashboard.oriane.xyz
+  entryPoint: websecure
+
+resources:
+  limits:
+    cpu: 100m
+    memory: 100Mi
+  requests:
+    cpu: 50m
+    memory: 50Mi
+
+nodeSelector: {}
+
+tolerations: []
+
+labels: {}
+
+affinity: {}

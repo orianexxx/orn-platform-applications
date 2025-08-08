@@ -1,0 +1,5 @@
+apiVersion: v2
+name: orn-platform-application-networking-traefik
+description: Traefik application
+type: application
+version: 0.1.0

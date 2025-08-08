@@ -1,0 +1,56 @@
+vpc-ips-range: &vpc-ips-range
+  - "10.0.0.0/16"
+
+api:
+  dashboard: true
+
+providers:
+  kubernetescrd: true
+  file:
+    filename: /etc/traefik/traefik-dynamic.yaml
+
+serversTransport:
+  insecureSkipVerify: true
+
+entryPoints:
+  web-insecure:
+    address: ":80"
+    http:
+      redirections:
+        entryPoint:
+          to: web-secure
+          scheme: https
+          permanent: true
+    proxyProtocol:
+      trustedIPs: *vpc-ips-range
+  web-secure:
+    address: ":443"
+    http:
+      tls:
+        certResolver: lets-encrypt
+        domains:
+          - main: "staging.oriane.xyz"
+            sans:
+              - "*.staging.oriane.xyz"
+    proxyProtocol:
+      trustedIPs: *vpc-ips-range
+
+certificatesResolvers:
+  lets-encrypt:
+    acme:
+      # Be careful: Use acme staging environment when testing to avoid certificates generation rate limit
+      #caServer: https://acme-staging-v02.api.letsencrypt.org/directory
+      caServer: https://acme-v02.api.letsencrypt.org/directory
+      email: acme@oriane.xyz
+      storage: /data/certificates/acme.json
+      dnsChallenge:
+        provider: route53
+        resolvers:
+          - ns-202.awsdns-25.com
+          - ns-1529.awsdns-63.org
+          - ns-1983.awsdns-55.co.uk
+          - ns-805.awsdns-36.net
+
+# Use log level DEBUG when testing
+# log:
+#   level: DEBUG

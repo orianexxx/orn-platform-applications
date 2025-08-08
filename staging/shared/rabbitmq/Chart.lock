@@ -1,0 +1,6 @@
+dependencies:
+- name: rabbitmq
+  repository: https://charts.bitnami.com/bitnami
+  version: 16.0.12
+digest: sha256:18e359cfa77561a270d0279d2e357183948e5b9457427e67cd42f5ea16751537
+generated: "2025-08-08T14:45:44.997393+02:00"

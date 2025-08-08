@@ -1,0 +1,16 @@
+team-authorized-ips: &team-authorized-ips
+  - "81.0.41.117/32"    # Thibaut - Home Madrid
+  - "37.29.148.161/32"  # Alex - Home Barcelona
+  - "79.153.85.113/32"  # Julien - Home Barcelona
+
+http:
+  middlewares:
+    traefik-ips-whitelist:
+      ipAllowList:
+        sourceRange: *team-authorized-ips
+
+tcp:
+  middlewares:
+    traefik-ips-whitelist:
+      ipAllowList:
+        sourceRange: *team-authorized-ips

@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: traefik-ingress-ro
+  labels:
+    oriane.xyz/environment: "staging"
+    oriane.xyz/department: "platform"
+    oriane.xyz/app-scope: "networking"
+  annotations:
+    oriane.xyz/maintainer: "orn-platform-team"
+    oriane.xyz/declaration: "https://todo.git"
+subjects:
+  - kind: ServiceAccount
+    name: traefik
+    namespace: orn-platform
+roleRef:
+  kind: ClusterRole
+  name: traefik-ingress-ro
+  apiGroup: rbac.authorization.k8s.io

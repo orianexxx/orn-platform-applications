@@ -1,0 +1,20 @@
+keda:
+  crds:
+    install: true
+
+  webhooks:
+    enabled: true
+    generateCertificate: true
+    certManager:
+      enabled: false
+
+  metricsServer:
+    enabled: true
+
+  serviceAccount:
+    create: true
+
+  rbac:
+    create: true
+
+  # logLevel: debug

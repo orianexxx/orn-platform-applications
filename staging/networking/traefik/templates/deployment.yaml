@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: traefik
+  namespace: orn-platform
+  labels:
+    oriane.xyz/environment: "staging"
+    oriane.xyz/department: "platform"
+    oriane.xyz/app-scope: "networking"
+  annotations:
+    oriane.xyz/maintainer: "orn-platform-team"
+    oriane.xyz/declaration: "https://todo.git"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      oriane.xyz/pod: "traefik"
+  template:
+    metadata:
+      labels:
+        oriane.xyz/environment: "staging"
+        oriane.xyz/department: "platform"
+        oriane.xyz/app-scope: "networking"
+        oriane.xyz/pod: "traefik"
+      annotations:
+        oriane.xyz/maintainer: "orn-platform-team"
+        oriane.xyz/declaration: "https://todo.git"
+    spec:
+      serviceAccountName: traefik
+      containers:
+        - name: traefik
+          image: traefik:v3.5.0
+          args:
+            - "--configFile=/etc/traefik/traefik-static.yaml"
+          ports:
+            - name: web-insecure
+              containerPort: 80
+              protocol: TCP
+            - name: web-secure
+              containerPort: 443
+              protocol: TCP
+          volumeMounts:
+            - name: traefik-config
+              mountPath: /etc/traefik
+              readOnly: true
+            - name: traefik-certificates
+              mountPath: /data/certificates
+      volumes:
+        - name: traefik-config
+          configMap:
+            name: traefik-config
+        - name: traefik-certificates
+          persistentVolumeClaim:
+            claimName: traefik-persistent-volume-claim

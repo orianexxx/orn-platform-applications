@@ -1,0 +1,5 @@
+apiVersion: v2
+name: orn-platform-application-orchestration-k8s-dashboard
+description: Kubernetes dashboard application
+type: application
+version: 0.1.0

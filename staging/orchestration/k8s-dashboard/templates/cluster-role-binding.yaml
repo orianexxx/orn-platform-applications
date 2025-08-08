@@ -1,0 +1,19 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: k8s-dashboard-admin-rw
+  labels:
+    oriane.xyz/environment: "staging"
+    oriane.xyz/department: "platform"
+    oriane.xyz/app-scope: "orchestration"
+  annotations:
+    oriane.xyz/maintainer: "orn-platform-team"
+    oriane.xyz/declaration: "https://todo.git"
+subjects:
+  - kind: ServiceAccount
+    name: k8s-dashboard
+    namespace: orn-platform
+roleRef:
+  kind: ClusterRole
+  name: k8s-dashboard-admin-rw
+  apiGroup: rbac.authorization.k8s.io
