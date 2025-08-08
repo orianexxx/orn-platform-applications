@@ -2,5 +2,6 @@
 /.idea
 /.vscode
 
-# Build
-*.tgz
+# Build & dependencies
+**/charts/*
+**/*.tgz
