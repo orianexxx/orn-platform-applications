@@ -39,8 +39,8 @@ certificatesResolvers:
   lets-encrypt:
     acme:
       # Be careful: Use acme staging environment when testing to avoid certificates generation rate limit
-      #caServer: https://acme-staging-v02.api.letsencrypt.org/directory
-      caServer: https://acme-v02.api.letsencrypt.org/directory
+      caServer: https://acme-staging-v02.api.letsencrypt.org/directory
+      #caServer: https://acme-v02.api.letsencrypt.org/directory
       email: acme@oriane.xyz
       storage: /data/certificates/acme.json
       dnsChallenge:
