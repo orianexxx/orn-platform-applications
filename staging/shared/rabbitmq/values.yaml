@@ -39,7 +39,7 @@ rabbitmq:
 
   persistence:
     enabled: true
-    storageClass: "gp3-retain"  # ou "standard", "gp2", etc. selon ton cluster
+    storageClass: "gp3-retain"
     accessModes:
       - ReadWriteOnce
     size: 1Gi
